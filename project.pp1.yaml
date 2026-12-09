@@ -30,7 +30,7 @@ circleci:
   - poetry-core
   test_python_versions: ['3.15', '3.14', '3.13']
 
-python_syntax_version: '3.12'
+python_syntax_version: '3.13'
 
 url: https://github.com/zupermind/mcdp-format2-py
 author: Andrea Censi

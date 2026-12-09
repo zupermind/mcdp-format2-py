@@ -17,7 +17,7 @@ template:
 	zuper-templating template
 
 black:
-	black -l 110 --target-version py312 src
+	black -l 110 --target-version py313 src
 
 install-deps:
 	python3 -m pip install --user shyaml
@@ -60,6 +60,6 @@ endif
 
 -include extra.mk
 
-# sigil 277b38f7d321946a25546d960e4178a5
+# sigil e4d5232062d48d35f78b526d2f5a37ab
 # template-meta template-version=3.0
 # template-meta zuper-templating-version=19.1.2612090003

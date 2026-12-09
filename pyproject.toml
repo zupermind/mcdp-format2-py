@@ -1,7 +1,7 @@
 [project]
 name = "mcdp-format2-py"
 version = "7.5"
-requires-python = ">=3.12"
+requires-python = ">=3.13"
 description = ""
 authors = [{ name = "Andrea Censi", email = "AndreaCensi@users.noreply.github.com" }]
 dependencies = ["cbor2>=5.0.0", "colorama>=0.4.0", "ruamel.yaml>=0.17.0"]
@@ -19,13 +19,13 @@ packages = [
 ]
 
 [tool.poetry.dependencies]
-python = ">=3.12"
+python = ">=3.13"
 cbor2 = ">=5.0.0"
 colorama = ">=0.4.0"
 "ruamel.yaml" = ">=0.17.0"
 
 [tool.poetry.group.test.dependencies]
-python = ">=3.12"
+python = ">=3.13"
 
 [build-system]
 requires = ["poetry-core>=1.0.0"]
