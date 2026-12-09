@@ -1,0 +1,93 @@
+created-by = "uv"
+environments = ["implementation_name == 'cpython' and platform_python_implementation == 'CPython' and python_version == '3.14' and sys_platform == 'darwin' and platform_machine == 'arm64' and os_name == 'posix' and platform_system == 'Darwin'"]
+lock-version = "1.0"
+requires-python = ">=3.14,<3.15"
+
+[[packages]]
+marker = "python_full_version == '3.14.*' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "cbor2"
+version = "6.3.0"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/cbor2/6.3.0/cbor2-6.3.0-cp314-cp314-macosx_11_0_arm64.whl"
+
+[packages.wheels.hashes]
+sha256 = "8fb13bfca5df10b9b791a3d33d031c920e6b0d1d743abffd28e926585e2c40fc"
+
+[[packages]]
+marker = "python_full_version == '3.14.*' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "colorama"
+version = "0.4.6"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/colorama/0.4.6/colorama-0.4.6-py2.py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6"
+
+[[packages]]
+marker = "python_full_version == '3.14.*' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "coverage"
+version = "7.18.0"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/coverage/7.18.0/coverage-7.18.0-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "b4f867fe47373534b6caed43cbe3882a0f14766aa272e448a1cfc78595538185"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/coverage/7.18.0/coverage-7.18.0-cp314-cp314-macosx_11_0_arm64.whl"
+
+[packages.wheels.hashes]
+sha256 = "7bb6963bdbe18d8d2786dac131c83a704b7c6a1768ff520d25b0bb5d3189918c"
+
+[[packages]]
+marker = "python_full_version == '3.14.*' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "nose2"
+version = "0.16.0"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/nose2/0.16.0/nose2-0.16.0-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "a637c508b1fff5882c5f0f573226abe6f43b2f8005fef8896f57174d7d0e0c31"
+
+[[packages]]
+marker = "python_full_version == '3.14.*' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "poetry-core"
+version = "2.5.0"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/poetry-core/2.5.0/poetry_core-2.5.0-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "98ee465b66f7e14bb9fbe68fb5e00d0cff184f036993ec94610ae4b5612f3add"
+
+[[packages]]
+marker = "python_full_version == '3.14.*' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "ruamel-yaml"
+version = "0.19.1"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/ruamel-yaml/0.19.1/ruamel_yaml-0.19.1-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "27592957fedf6e0b62f281e96effd28043345e0e66001f97683aa9a40c667c93"
+
+[tool.zuper-python-utils]
+generator-version = "2.2.2612031414"
+platform = "aarch64-apple-darwin"
+python-version = "3.14"
+requirements = ["cbor2>=5.0.0", "colorama>=0.4.0", "coverage", "nose2", "poetry-core", "poetry-core>=1.0.0", "ruamel.yaml>=0.17.0"]
+resolver-version = "uv 0.12.22"
+source-project = "project.pp1.yaml"
+workflow-lock-sha256 = "b8041c35fd388c3df0b3263975439ded357c6f717b0953fbf6991e7e384c6d18"
+
+[tool.zuper-python-utils.workflow]
+descriptor = "project.pp1.yaml"
+index = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/simple"
+origin = "sources"
+platforms = ["aarch64-apple-darwin", "aarch64-unknown-linux-gnu", "x86_64-unknown-linux-gnu"]
+python-versions = ["3.13", "3.14", "3.15"]
+schema = 1

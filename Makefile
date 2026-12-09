@@ -10,17 +10,11 @@ ifneq ($(filter contracts,$(deployed_packages)),)
 test_environment :=
 endif
 
-.PHONY: all template bump upload black install-deps install-testing-deps install-local-tools test coverage-combine docs
+.PHONY: all template black install-deps install-testing-deps install-local-tools test coverage-combine docs
 
 
 template:
 	zuper-templating template
-
-bump:
-	zuper-cli bump
-
-upload:
-	zuper-cli upload
 
 black:
 	black -l 110 --target-version py312 src
@@ -66,6 +60,6 @@ endif
 
 -include extra.mk
 
-# sigil 96b258f227c46095bc1fa639d3e4bf0d
-# template-meta template-version=2.6
-# template-meta zuper-templating-version=16.9.2610181445
+# sigil 277b38f7d321946a25546d960e4178a5
+# template-meta template-version=3.0
+# template-meta zuper-templating-version=19.1.2612090003
