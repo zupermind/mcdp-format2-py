@@ -1,0 +1,9 @@
+# Avoid manually changing this file - use `zuper-changetrack modify` instead
+branch: z7-stage-v7-2612-TEMPLATE-600-python-313-315
+category: changed
+commits: []
+date: '2026-12-09'
+issues: []
+kind: ci
+status: COMPLETED
+title: Test Python 3.13, 3.14, and 3.15 on zuper-ci v4
