@@ -1,6 +1,6 @@
 [project]
 name = "mcdp-format2-py"
-version = "7.5"
+version = "7.6"
 requires-python = ">=3.13"
 description = ""
 authors = [{ name = "Andrea Censi", email = "AndreaCensi@users.noreply.github.com" }]
@@ -11,7 +11,7 @@ test = []
 
 [tool.poetry]
 name = "mcdp-format2-py"
-version = "7.5"
+version = "7.6"
 description = "Library for reading MCDP format 2 files"
 authors = ["Andrea Censi <AndreaCensi@users.noreply.github.com>"]
 packages = [

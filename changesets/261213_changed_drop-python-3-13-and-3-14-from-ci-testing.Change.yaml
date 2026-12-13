@@ -1,0 +1,12 @@
+# Avoid manually changing this file - use `zuper-changetrack modify` instead
+branch: z7-stage-v7-2612-TEMPLATE-600-drop-py313-314
+category: changed
+commits: []
+date: '2026-12-13'
+description: Drop Python 3.13 and 3.14 from circleci.test_python_versions (keep Python
+  3.15), regenerate CI workflow and lockfiles, and advance minor version to 7.6.
+issues:
+- TEMPLATE-600
+kind: ci
+status: COMPLETED
+title: Drop Python 3.13 and 3.14 from CI testing

@@ -82,12 +82,12 @@ python-version = "3.15"
 requirements = ["cbor2>=5.0.0", "colorama>=0.4.0", "coverage", "nose2", "poetry-core", "poetry-core>=1.0.0", "ruamel.yaml>=0.17.0"]
 resolver-version = "uv 0.12.22"
 source-project = "project.pp1.yaml"
-workflow-lock-sha256 = "7ea95b60385648653a02ceb4b0b43ba97e6a9e5b0aa1b218ec36ff533834b5ec"
+workflow-lock-sha256 = "d5b48242ec6e1ddc78d457809dd24891d475d4afa55e1bd5ad5bf7ffc2ef69c7"
 
 [tool.zuper-python-utils.workflow]
 descriptor = "project.pp1.yaml"
 index = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/simple"
 origin = "sources"
 platforms = ["aarch64-apple-darwin", "aarch64-unknown-linux-gnu", "x86_64-unknown-linux-gnu"]
-python-versions = ["3.13", "3.14", "3.15"]
+python-versions = ["3.15"]
 schema = 1
