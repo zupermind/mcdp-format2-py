@@ -1,0 +1,11 @@
+# Avoid manually changing this file - use `zuper-changetrack modify` instead
+branch: z7-stage-v7-2612-OPS-1011-retemplate-v20-5
+category: changed
+commits: []
+date: "2026-12-20"
+issues:
+  - OPS-1019
+  - OPS-1011
+kind: ci
+status: COMPLETED
+title: "OPS-1011: retemplate mcdp-format2-py onto zuper-templating 20.5 (UV_PYTHON_DOWNLOADS=automatic)"
