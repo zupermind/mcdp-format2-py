@@ -64,7 +64,7 @@ jobs:
       TEST_PACKAGES: mcdp_format2_py
       ZUPER_CIRCLE_LOGICAL_JOB: << parameters.logical_job >>
     docker:
-    - image: docker.io/zupermind/zuper-ci-3.15:z7-stage-v4@sha256:52ed66a88adb440ae12de679589699bb6b083c144867fe1ab1e26392d6d38890
+    - image: docker.io/zupermind/zuper-ci-3.15:z7-stage-v5@sha256:30356889d27586e4258d1ba5591fb7fe7332a49ba28fdbf6f0688a8b18d19e34
       auth:
         username: $DOCKER_IO_READONLY_USERNAME
         password: $DOCKER_IO_READONLY_TOKEN
@@ -113,12 +113,12 @@ jobs:
           zuper-python-utils --version
     - run:
         name: Check the Python dependency lock
-        command: saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/check-lockfile --heartbeat 30s --stats-interval 5s -- zuper-python-utils check-lockfile
+        command: saferun run --no-direnv --standalone --max-memory 6G --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/check-lockfile --heartbeat 30s --stats-interval 5s -- zuper-python-utils check-lockfile
     - run:
         name: Install the locked dependencies
         command: |
           uv venv --python python3 --no-python-downloads .ci-venv
-          saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/install-locked-deps --heartbeat 30s --stats-interval 5s -- timeout ${DEPS_INSTALL_TIMEOUT} zuper-python-utils install-lockfile --python .ci-venv/bin/python
+          saferun run --no-direnv --standalone --max-memory 6G --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/install-locked-deps --heartbeat 30s --stats-interval 5s -- timeout ${DEPS_INSTALL_TIMEOUT} zuper-python-utils install-lockfile --python .ci-venv/bin/python
           printf 'export VIRTUAL_ENV=%q\n' "${PWD}/.ci-venv" >> "${BASH_ENV}"
           printf 'export PATH=%q:"${PATH}"\n' "${PWD}/.ci-venv/bin" >> "${BASH_ENV}"
     - run:
@@ -129,7 +129,7 @@ jobs:
     - run:
         name: Install the project without dependencies
         command: |
-          saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/install-project --heartbeat 30s --stats-interval 5s -- uv pip install --python .ci-venv/bin/python --no-deps --no-build-isolation --no-index --editable .
+          saferun run --no-direnv --standalone --max-memory 6G --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/install-project --heartbeat 30s --stats-interval 5s -- uv pip install --python .ci-venv/bin/python --no-deps --no-build-isolation --no-index --editable .
     - store_artifacts:
         path: build-stats
         destination: build-stats
@@ -139,7 +139,7 @@ jobs:
           FILE=src/conf.py
           mkdir -p out/docs
           if test -f "$FILE"; then
-              saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/docs --heartbeat 30s --stats-interval 5s -- sphinx-build src out/docs
+              saferun run --no-direnv --standalone --max-memory 6G --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/docs --heartbeat 30s --stats-interval 5s -- sphinx-build src out/docs
           fi
     - store_artifacts:
         path: out/docs
@@ -159,7 +159,7 @@ jobs:
         command: |
           TARGET=pre-circle-tests
           if make -n $TARGET ; then
-              saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/pre-circle-tests --heartbeat 30s --stats-interval 5s -- make pre-circle-tests
+              saferun run --no-direnv --standalone --max-memory 6G --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/pre-circle-tests --heartbeat 30s --stats-interval 5s -- make pre-circle-tests
           else
               echo "Target $TARGET not defined"
           fi
@@ -184,14 +184,14 @@ jobs:
           mkdir -p out/test-results
           : > out/test-results/tests-selected
           xunit_output=$PWD/out/test-results/nose-${CIRCLE_NODE_INDEX}-mcdp_format2_py-xunit.xml
-          saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/test-mcdp_format2_py --heartbeat 30s --stats-interval 5s -- timeout 30m nose2 --with-coverage --plugin nose2.plugins.junitxml --junit-xml --junit-xml-path ${xunit_output} $TEST_MODULES
+          saferun run --no-direnv --standalone --max-memory 6G --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/test-mcdp_format2_py --heartbeat 30s --stats-interval 5s -- timeout 30m nose2 --with-coverage --plugin nose2.plugins.junitxml --junit-xml --junit-xml-path ${xunit_output} $TEST_MODULES
     - run:
         name: post-circle-tests
         when: always
         command: |
           TARGET=post-circle-tests
           if make -n $TARGET ; then
-              saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/post-circle-tests --heartbeat 30s --stats-interval 5s -- make post-circle-tests
+              saferun run --no-direnv --standalone --max-memory 6G --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/post-circle-tests --heartbeat 30s --stats-interval 5s -- make post-circle-tests
           else
               echo "Target $TARGET not defined"
           fi
@@ -207,12 +207,12 @@ jobs:
           fi
           for data in .coverage.*; do
             if [ -f "$data" ]; then
-              saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/coverage-combine --heartbeat 30s --stats-interval 5s -- coverage combine --append
+              saferun run --no-direnv --standalone --max-memory 6G --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/coverage-combine --heartbeat 30s --stats-interval 5s -- coverage combine --append
               break
             fi
           done
-          saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/coverage-html --heartbeat 30s --stats-interval 5s -- coverage html -d out/coverage/${CIRCLE_NODE_INDEX}
-          saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/coverage-xml --heartbeat 30s --stats-interval 5s -- coverage xml
+          saferun run --no-direnv --standalone --max-memory 6G --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/coverage-html --heartbeat 30s --stats-interval 5s -- coverage html -d out/coverage/${CIRCLE_NODE_INDEX}
+          saferun run --no-direnv --standalone --max-memory 6G --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/coverage-xml --heartbeat 30s --stats-interval 5s -- coverage xml
     - store_artifacts:
         path: out/coverage
         destination: coverage
@@ -229,7 +229,7 @@ jobs:
             echo "No tests selected; no coverage to report or upload"
             exit 0
           fi
-          saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/codecov-upload --heartbeat 30s --stats-interval 5s -- timeout 1m codecovcli upload-coverage --fail-on-error --disable-search --file coverage.xml
+          saferun run --no-direnv --standalone --max-memory 6G --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/codecov-upload --heartbeat 30s --stats-interval 5s -- timeout 1m codecovcli upload-coverage --fail-on-error --disable-search --file coverage.xml
     resource_class: zuper-ci-ns/c1m6
     parameters:
       logical_job:
@@ -240,7 +240,7 @@ jobs:
       ZUPER_RS_LINT_OUTPUT_DIR: out/zuper-rs-lint
       ZUPER_RS_LINT_TEST_RESULTS_DIR: out/test-results
     docker:
-    - image: docker.io/zupermind/zuper-rs-ci-checks:z7-stage-v4@sha256:a68923d05c5d7f0b04bc69e32580fe17f873abacffce42bebfb0b3fae784a084
+    - image: docker.io/zupermind/zuper-rs-ci-checks:z7-stage-v5@sha256:a29b4bc5d5589114d72c9e8c3799fc98b3cceee73fa62c46f6f60fcd0d25de05
       auth:
         username: $DOCKER_IO_READONLY_USERNAME
         password: $DOCKER_IO_READONLY_TOKEN
@@ -265,7 +265,7 @@ jobs:
           zuper-rs-lint --version
     - run:
         name: Generate timeless lint reports
-        command: saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/lint --heartbeat 30s --stats-interval 5s -- zuper-rs-lint run --suite ci-timeless --html-report "${ZUPER_RS_LINT_OUTPUT_DIR}/report.html" --junit-report "${ZUPER_RS_LINT_TEST_RESULTS_DIR}/zuper-rs-lint.xml"
+        command: saferun run --no-direnv --standalone --max-memory 2G --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/lint --heartbeat 30s --stats-interval 5s -- zuper-rs-lint run --suite ci-timeless --html-report "${ZUPER_RS_LINT_OUTPUT_DIR}/report.html" --junit-report "${ZUPER_RS_LINT_TEST_RESULTS_DIR}/zuper-rs-lint.xml"
     - store_test_results:
         path: out/test-results
     - store_artifacts:
@@ -279,7 +279,7 @@ jobs:
       ZUPER_RS_LINT_OUTPUT_DIR: out/zuper-rs-lint
       ZUPER_RS_LINT_TEST_RESULTS_DIR: out/test-results
     docker:
-    - image: docker.io/zupermind/zuper-rs-ci-checks:z7-stage-v4@sha256:a68923d05c5d7f0b04bc69e32580fe17f873abacffce42bebfb0b3fae784a084
+    - image: docker.io/zupermind/zuper-rs-ci-checks:z7-stage-v5@sha256:a29b4bc5d5589114d72c9e8c3799fc98b3cceee73fa62c46f6f60fcd0d25de05
       auth:
         username: $DOCKER_IO_READONLY_USERNAME
         password: $DOCKER_IO_READONLY_TOKEN
@@ -307,7 +307,7 @@ jobs:
         command: zuper-rs-ci-tools resolve-pr-base
     - run:
         name: Generate pull-request readiness lint reports
-        command: saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/lint-pr-ready --heartbeat 30s --stats-interval 5s -- zuper-rs-lint run --suite pull-request --json-report "${ZUPER_RS_LINT_OUTPUT_DIR}/report.json" --html-report "${ZUPER_RS_LINT_OUTPUT_DIR}/report.html" --junit-report "${ZUPER_RS_LINT_TEST_RESULTS_DIR}/zuper-rs-lint.xml"
+        command: saferun run --no-direnv --standalone --max-memory 2G --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/lint-pr-ready --heartbeat 30s --stats-interval 5s -- zuper-rs-lint run --suite pull-request --json-report "${ZUPER_RS_LINT_OUTPUT_DIR}/report.json" --html-report "${ZUPER_RS_LINT_OUTPUT_DIR}/report.html" --junit-report "${ZUPER_RS_LINT_TEST_RESULTS_DIR}/zuper-rs-lint.xml"
     - store_test_results:
         path: out/test-results
     - store_artifacts:
@@ -322,7 +322,7 @@ jobs:
       ZUPER_RS_LINT_OUTPUT_DIR: out/zuper-rs-lint
       ZUPER_RS_LINT_TEST_RESULTS_DIR: out/test-results
     docker:
-    - image: docker.io/zupermind/zuper-ci-3.15:z7-stage-v4@sha256:52ed66a88adb440ae12de679589699bb6b083c144867fe1ab1e26392d6d38890
+    - image: docker.io/zupermind/zuper-ci-3.15:z7-stage-v5@sha256:30356889d27586e4258d1ba5591fb7fe7332a49ba28fdbf6f0688a8b18d19e34
       auth:
         username: $DOCKER_IO_READONLY_USERNAME
         password: $DOCKER_IO_READONLY_TOKEN
@@ -352,10 +352,10 @@ jobs:
           printf 'export UV_DEFAULT_INDEX=%q\n' "${PIP_INDEX_URL_SRC:?}" >> "${BASH_ENV}"
     - run:
         name: Check the Python dependency lock
-        command: saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/check-lockfile --heartbeat 30s --stats-interval 5s -- zuper-python-utils check-lockfile
+        command: saferun run --no-direnv --standalone --max-memory 2G --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/check-lockfile --heartbeat 30s --stats-interval 5s -- zuper-python-utils check-lockfile
     - run:
         name: Generate fresh zuper-rs-lint reports
-        command: saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/lint --heartbeat 30s --stats-interval 5s -- zuper-rs-lint run --suite ci-fresh --html-report "${ZUPER_RS_LINT_OUTPUT_DIR}/report.html" --junit-report "${ZUPER_RS_LINT_TEST_RESULTS_DIR}/zuper-rs-lint.xml"
+        command: saferun run --no-direnv --standalone --max-memory 2G --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/lint --heartbeat 30s --stats-interval 5s -- zuper-rs-lint run --suite ci-fresh --html-report "${ZUPER_RS_LINT_OUTPUT_DIR}/report.html" --junit-report "${ZUPER_RS_LINT_TEST_RESULTS_DIR}/zuper-rs-lint.xml"
     - store_test_results:
         path: out/test-results
     - store_artifacts:
@@ -368,7 +368,7 @@ jobs:
     environment:
       COLUMNS: '160'
     docker:
-    - image: docker.io/zupermind/zuper-rs-ci-checks:z7-stage-v4@sha256:a68923d05c5d7f0b04bc69e32580fe17f873abacffce42bebfb0b3fae784a084
+    - image: docker.io/zupermind/zuper-rs-ci-checks:z7-stage-v5@sha256:a29b4bc5d5589114d72c9e8c3799fc98b3cceee73fa62c46f6f60fcd0d25de05
       auth:
         username: $DOCKER_IO_READONLY_USERNAME
         password: $DOCKER_IO_READONLY_TOKEN
@@ -382,7 +382,7 @@ jobs:
     environment:
       COLUMNS: '160'
     docker:
-    - image: docker.io/zupermind/zuper-ci-3.15:z7-stage-v4@sha256:52ed66a88adb440ae12de679589699bb6b083c144867fe1ab1e26392d6d38890
+    - image: docker.io/zupermind/zuper-ci-3.15:z7-stage-v5@sha256:30356889d27586e4258d1ba5591fb7fe7332a49ba28fdbf6f0688a8b18d19e34
       auth:
         username: $DOCKER_IO_READONLY_USERNAME
         password: $DOCKER_IO_READONLY_TOKEN
@@ -420,7 +420,8 @@ jobs:
             exit 0
           fi
           release_tag="$(jq -er '.success.tag | select(type == "string" and length > 0)' out/release-tag.json)"
-          saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/publish --heartbeat 30s --stats-interval 5s -- \
+          export UV_PYTHON_DOWNLOADS=automatic
+          saferun run --no-direnv --standalone --max-memory 2G --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/publish --heartbeat 30s --stats-interval 5s -- \
             zuper-python-utils publish \
             --tag "${release_tag}" \
             --extra-tag-suffix "/${Z_DISTRO}-${Z_UNIVERSE}" \
@@ -430,7 +431,7 @@ jobs:
         path: out
         destination: release
 
-# sigil 05afcc2725ec4ea4e81e8323a58faec3
+# sigil 0b4a06da2067ac8ed3f3e1381c4e7008
 # template-meta agent-advice=Do not modify this file directly; it is autogenerated by zuper-templating from project.pp1.yaml. Modify project.pp1.yaml instead; direct changes require explicit user permission.
-# template-meta template-version=3.0
-# template-meta zuper-templating-version=19.1.2612090003
+# template-meta template-version=3.1
+# template-meta zuper-templating-version=20.5.2612202041
